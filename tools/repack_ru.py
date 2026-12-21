@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE_TOOL = Path(__file__).with_name("archive.py")
 EXPECTED_SOURCE = "28a3c1638f90a9902d374be01bd2acbdbb39e4e5655ee83f859d38ad831c8e79"
-EXPECTED_OUTPUT = "34c617d721d857bf170001677b7640e9c073dac1d1afa0fb8f0e5f836dabcdb0"
+EXPECTED_OUTPUT = "f14497ff20e4df9b3ece05ad5eba1d995af01478292432f9164c92e7d1a68d49"
 KEYS = {
     (0x4993D72F, 0xA8B1EF6E): "info_display.ru.xml",
     (0xDAE04616, 0x14284C8D): "stringtable_pc.ru.sta",

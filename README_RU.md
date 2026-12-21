@@ -82,7 +82,7 @@ py tools\patch_exe_ru.py isaac-ng.exe isaac-ng.ru.exe
 
 ```text
 afterbirthp.ru.a
-34c617d721d857bf170001677b7640e9c073dac1d1afa0fb8f0e5f836dabcdb0
+f14497ff20e4df9b3ece05ad5eba1d995af01478292432f9164c92e7d1a68d49
 
 isaac-ng.ru.exe
 77661a8640133a70f2dfde5ad3cb3b932b66bd457376955d2a664baba620d232
@@ -113,8 +113,8 @@ checksum     = 0x5d5d06ee
 Русская запись из `translation/info_display.ru.xml`:
 
 ```text
-decoded size = 525547
-checksum     = 0x4cbb8108
+decoded size = 531286
+checksum     = 0xeb4fda67
 ```
 
 Файл XML содержит 3638 строк `info`: 719 предметов и 180 брелоков.
@@ -142,8 +142,8 @@ checksum     = 0x8db0f1e3
 Русская запись из `translation/stringtable_pc.ru.sta`:
 
 ```text
-decoded size = 7456
-checksum     = 0x6f79f5c5
+decoded size = 7643
+checksum     = 0x97f64dc5
 ```
 
 В ключе `CONFIRM_EXIT_GAME` английская строка и русский слот заменены на:

@@ -13,9 +13,9 @@
                       "sha256":  "99c0b5ccfae0dafd27649150e13bcb2010675b438dd919c91f6c71b62c7211d2"
                   },
                   {
-                      "path":  "README.md",
+                      "path":  "README_RU.md",
                       "size":  10486,
-                      "sha256":  "0d9921cfecd7aa3aaa8b8e1dfebaa11eb6c82002055a19e8c529a61cb47df2c4"
+                      "sha256":  "7fa23f046ccbfc2ca03304b383711c565de92c5cf3369af901140fb0362ce4bf"
                   },
                   {
                       "path":  "tools/archive.py",
@@ -35,17 +35,17 @@
                   {
                       "path":  "tools/repack_ru.py",
                       "size":  3822,
-                      "sha256":  "7cbf04e0264e4d50157eae9f0691d56c5f28f4d49c446517e4216adfb8dd05f4"
+                      "sha256":  "29a21cfe53c3d36fcabb06a932f48c5f37b21f444ca486e096e40703fff60e3d"
                   },
                   {
                       "path":  "translation/info_display.ru.xml",
-                      "size":  525547,
-                      "sha256":  "97219724c3884dd8a36bc3cff47d6124e44685be3d3e1a9d5960e5da9c0059da"
+                      "size":  531286,
+                      "sha256":  "e53c8f123a0898729721b15520eb7c4d5727bcd1285527671d696dd82841486d"
                   },
                   {
                       "path":  "translation/stringtable_pc.ru.sta",
-                      "size":  7456,
-                      "sha256":  "1185d92436a3ad0e7946f4f823d3de5ec2c2ac0ac02283722ccd7b1a4c09c3f7"
+                      "size":  7643,
+                      "sha256":  "9baecc2f091babf2ce5fe6602eafa6425555e403028b9ef753326ff94b11400f"
                   }
               ]
 }
