@@ -1,0 +1,51 @@
+{
+    "format":  "russian-repentance-plus-package-v1",
+    "target":  "Repentance+ 1.9.7.20.J514 / Steam 26934614",
+    "files":  [
+                  {
+                      "path":  "licenses/LICENSE",
+                      "size":  35149,
+                      "sha256":  "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+                  },
+                  {
+                      "path":  "patches/isaac-ng.ru.patch.json",
+                      "size":  1752,
+                      "sha256":  "99c0b5ccfae0dafd27649150e13bcb2010675b438dd919c91f6c71b62c7211d2"
+                  },
+                  {
+                      "path":  "README_RU.md",
+                      "size":  10486,
+                      "sha256":  "0d9921cfecd7aa3aaa8b8e1dfebaa11eb6c82002055a19e8c529a61cb47df2c4"
+                  },
+                  {
+                      "path":  "tools/archive.py",
+                      "size":  47201,
+                      "sha256":  "a1e8f7a3ba9464455ebf6ce4a30653b4c7275e2b47c66cba5b944308e91cbe00"
+                  },
+                  {
+                      "path":  "tools/install_ru.py",
+                      "size":  5345,
+                      "sha256":  "3b541246c4b2667a6ff44b230adaa30db6b2936077ecff8d66ad53e10e119991"
+                  },
+                  {
+                      "path":  "tools/patch_exe_ru.py",
+                      "size":  2044,
+                      "sha256":  "53e4840c6cd7d7046ba99b02bb60b9fcc25d7f70686b8fd167746697aca3db90"
+                  },
+                  {
+                      "path":  "tools/repack_ru.py",
+                      "size":  3822,
+                      "sha256":  "7cbf04e0264e4d50157eae9f0691d56c5f28f4d49c446517e4216adfb8dd05f4"
+                  },
+                  {
+                      "path":  "translation/info_display.ru.xml",
+                      "size":  525547,
+                      "sha256":  "97219724c3884dd8a36bc3cff47d6124e44685be3d3e1a9d5960e5da9c0059da"
+                  },
+                  {
+                      "path":  "translation/stringtable_pc.ru.sta",
+                      "size":  7456,
+                      "sha256":  "1185d92436a3ad0e7946f4f823d3de5ec2c2ac0ac02283722ccd7b1a4c09c3f7"
+                  }
+              ]
+}
