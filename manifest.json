@@ -4,13 +4,13 @@
     "files": [
         {
             "path": "README.md",
-            "size": 17736,
-            "sha256": "5e475a78f33b98d10db6162670216fb5888cf8993c3f1a201533232e45386ecf"
+            "size": 18812,
+            "sha256": "98021ce23778f6e9b57968c65a0c801e7d6951dec48f7acaf6ff5b17a99492df"
         },
         {
             "path": "docs/MAINTAINER.md",
-            "size": 14363,
-            "sha256": "abcd347075e4b29188fb77c32d53a92df14fbd0108bf46d216ab325f4d266fa0"
+            "size": 16943,
+            "sha256": "6a2ce987b411e563654150b4f262904262790fc21f6076d431c0362b5a422a1c"
         },
         {
             "path": "licenses/LICENSE",
@@ -34,8 +34,8 @@
         },
         {
             "path": "tools/install_ru.py",
-            "size": 6632,
-            "sha256": "0b92444118c211e1d04d8a9a0b17a9386b3f9458714f20c0acd91d73ea32bf0c"
+            "size": 6952,
+            "sha256": "fd7d6e27e9c298489af330a7b40f8985adf18e32c1919b31a0bce88542dbaf4d"
         },
         {
             "path": "tools/patch_exe_ru.py",

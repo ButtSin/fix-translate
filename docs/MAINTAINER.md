@@ -148,6 +148,36 @@ SHA-256 тестового архива.
    py tools\update_manifest.py
    ```
 
+## Если игра обновилась
+
+Старые `EXPECTED_SOURCE`, `EXPECTED_OUTPUT`, `EXE_ORIGINAL`, `EXE_PATCHED`
+и байтовые смещения патча относятся только к поддерживаемому билду.
+
+1. Закройте игру и в Steam выполните «Проверить целостность файлов игры».
+   Не восстанавливайте `backups` от предыдущего билда.
+2. Зафиксируйте новую версию игры и новые SHA-256 оригинальных
+   `afterbirthp.a` и `isaac-ng.exe`. Обновите `EXPECTED_SOURCE` в
+   `tools/repack_ru.py` и поле `target` в `manifest.json` (или
+   `DEFAULT_TARGET` в `tools/update_manifest.py`).
+3. Извлеките новые оригинальные ресурсы через `tools/extract_source.py` и
+   сверьте ключи записей. Если ключи изменились, обновите `KEYS` в
+   `tools/repack_ru.py` и `OUTPUTS` в `tools/extract_source.py`.
+4. Актуализируйте переводы и справочник `translation/items-id-name.md`, если
+   изменился состав объектов. Запустите `tools/validate_ru.py`.
+5. Соберите тестовый архив через `repack_ru.py --allow-unpinned`, проверьте
+   в игре и закрепите новый `EXPECTED_OUTPUT` и размеры/контрольные суммы в
+   этом документе.
+6. Проверьте новый `isaac-ng.exe`: старые смещения и байты нельзя переносить
+   вслепую. Обновите `edits`, `originalSha256` и `patchedSha256` в
+   `patches/isaac-ng.ru.patch.json`; обновите `EXE_ORIGINAL` и `EXE_PATCHED`
+   в `tools/install_ru.py`; при необходимости обновите ожидаемые адреса и
+   длины подписей в `tools/validate_ru.py`. Если машинный код изменился,
+   может потребоваться новая реверс-инженерная адаптация патча.
+7. Перед установкой новой версии пакета удалите или переименуйте старую
+   папку `backups`: установщик сверяет её с новыми SHA-256 оригиналов.
+8. Обновите версию в README, выполните `py tools\update_manifest.py` и
+   полный цикл проверок ниже.
+
 ## Патч `isaac-ng.exe`
 
 Файл `patches/isaac-ng.ru.patch.json` содержит:

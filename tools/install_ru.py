@@ -104,7 +104,10 @@ def apply(game_dir: Path, *, dev: bool = False) -> None:
         (exe_backup, executable, EXE_ORIGINAL),
     ):
         if backup.exists() and digest(backup) != expected:
-            raise SystemExit(f"Existing backup is damaged: {backup}")
+            raise SystemExit(
+                f"Existing backup does not match the supported original game build: {backup}\n"
+                "If the game was updated, remove or rename the backups folder and try again."
+            )
         if not backup.exists():
             shutil.copy2(source, backup)
 
@@ -145,7 +148,10 @@ def restore(game_dir: Path) -> None:
     if not archive_backup.is_file() or not exe_backup.is_file():
         raise SystemExit("Original backups were not found in the package's backups folder")
     if digest(archive_backup) != ARCHIVE_ORIGINAL or digest(exe_backup) != EXE_ORIGINAL:
-        raise SystemExit("A backup is damaged; restoration stopped")
+        raise SystemExit(
+            "The backup does not match the supported original game build; restoration stopped.\n"
+            "If the game was updated, use Steam's Verify integrity of game files instead."
+        )
     replace_file(archive_backup, game_dir / "resources" / "packed" / "afterbirthp.a")
     replace_file(exe_backup, game_dir / "isaac-ng.exe")
     STATE_PATH.unlink(missing_ok=True)
