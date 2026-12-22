@@ -57,7 +57,7 @@ def verify_target_entries(archive_path: Path) -> None:
             print(f"  {filename}: decoded={len(data)}, checksum=0x{computed:08x}, verified")
 
 
-def repack(source: Path, destination: Path) -> None:
+def repack(source: Path, destination: Path, *, allow_unpinned: bool = False) -> None:
     digest = sha256(source)
     if digest != EXPECTED_SOURCE:
         raise SystemExit(
@@ -87,19 +87,28 @@ def repack(source: Path, destination: Path) -> None:
     verify_target_entries(destination)
     output_digest = sha256(destination)
     if output_digest != EXPECTED_OUTPUT:
-        raise SystemExit(
-            "Repacked archive hash differs from the tested build.\n"
-            f"Expected: {EXPECTED_OUTPUT}\nActual:   {output_digest}"
-        )
-    print(f"Verified output SHA-256: {output_digest}")
+        if not allow_unpinned:
+            raise SystemExit(
+                "Repacked archive hash differs from the tested build.\n"
+                f"Expected: {EXPECTED_OUTPUT}\nActual:   {output_digest}\n"
+                "For a local test build, rerun with --allow-unpinned."
+            )
+        print(f"WARNING: unpinned build. Output SHA-256: {output_digest}")
+    else:
+        print(f"Verified output SHA-256: {output_digest}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="original afterbirthp.a")
     parser.add_argument("destination", type=Path, help="output archive")
+    parser.add_argument(
+        "--allow-unpinned",
+        action="store_true",
+        help="allow an output hash different from EXPECTED_OUTPUT for local translation testing",
+    )
     args = parser.parse_args()
-    repack(args.source, args.destination)
+    repack(args.source, args.destination, allow_unpinned=args.allow_unpinned)
 
 
 if __name__ == "__main__":
