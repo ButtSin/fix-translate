@@ -41,9 +41,12 @@ function Select-GameFolder {
 
 function Show-PythonHelp {
     Write-Host "Python 3.10+ не найден." -ForegroundColor Red
-    Write-Host "Установите Python: https://www.python.org/downloads/windows/"
-    Write-Host 'При установке включите галочку "Add python.exe to PATH".'
-    Write-Host "После установки запустите tools\translator.bat снова."
+    Write-Host "1. Установите Python Install Manager:"
+    Write-Host "   https://www.python.org/downloads/windows/"
+    Write-Host "2. В новом терминале установите интерпретатор:"
+    Write-Host "   py install 3.13"
+    Write-Host "Если Python уже установлен, откройте новый терминал или"
+    Write-Host "перезапустите проводник/компьютер и снова запустите translator.bat."
 }
 
 if ($Action -eq "python-help") {

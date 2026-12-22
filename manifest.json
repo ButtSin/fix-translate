@@ -4,13 +4,13 @@
     "files": [
         {
             "path": "README.md",
-            "size": 18123,
-            "sha256": "b39091d0e724c5460fc8263862afe97e653eac8af350e110e002d72d49d0c5c1"
+            "size": 19031,
+            "sha256": "92e571ff0a420ad1fc499537022fa7fcbe5cbf172f61de91e3ba1edc7c5642f7"
         },
         {
             "path": "docs/MAINTAINER.md",
-            "size": 12102,
-            "sha256": "25eabccff97942a4ccde616e5d4b9ef52224c058bc9e2e39cc2378156637fe8b"
+            "size": 12214,
+            "sha256": "94962300df11373c38779476a2d65184a46ad785b23421a2410a38db20b55149"
         },
         {
             "path": "licenses/LICENSE",
@@ -54,8 +54,8 @@
         },
         {
             "path": "tools/translator_gui.ps1",
-            "size": 3736,
-            "sha256": "0f4da80e34b442e98cc7361ea6bae35a8643b253def7074dc86083317e1b48fa"
+            "size": 3958,
+            "sha256": "e4d435ae41584c520bab18cbb56c4d01a66a494d27877d5770b5b3c29a3382f0"
         },
         {
             "path": "tools/update_manifest.py",
