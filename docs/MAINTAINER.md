@@ -21,7 +21,15 @@ Manager, затем `py install 3.13`. Внешние Python-пакеты не �
 Во всех командах ниже `<путь-к-игре>` — это папка установки игры, в которой
 лежат `isaac-ng.exe` и `resources\packed\afterbirthp.a`.
 
+Все CLI-команды ниже выполняются из корня пакета — папки, где лежат
+`README.md` и папка `tools`. Поэтому путь к скриптам начинается с `tools\`.
+Если терминал открыт уже внутри `tools`, префикс `tools\` нужно убрать.
+
 ## CLI для локальной проверки перевода
+
+Для обычной установки и отката пользователь может дважды щёлкнуть
+`tools\install.bat` или `tools\restore.bat`. Ниже — те же действия из
+командной строки.
 
 Переводчику рекомендуется меню `tools\translator.bat`. Те же действия из
 командной строки:
@@ -289,6 +297,8 @@ tools/archive.py                      ARCH000 reader/repacker
 tools/repack_ru.py                    перепаковка двух записей
 tools/patch_exe_ru.py                  применение патча exe
 tools/install_ru.py                   установка, --dev-тест и откат
+tools/install.bat                     установка двойным кликом
+tools/restore.bat                     откат двойным кликом
 tools/validate_ru.py                  проверка переводов, справочника и патча
 tools/update_manifest.py              обновление manifest.json
 tools/extract_source.py               извлечение оригинальных ресурсов

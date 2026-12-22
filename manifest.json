@@ -4,13 +4,13 @@
     "files": [
         {
             "path": "README.md",
-            "size": 17900,
-            "sha256": "cb9afe60eee76717b3fc523089601d7ae73488996731568efa7c1f8f4ffd7a6f"
+            "size": 19062,
+            "sha256": "8c21de4c1c1a10c65c5f6af4fa3f6fccdddcfd7cc0c0395784ea408c6dfff56d"
         },
         {
             "path": "docs/MAINTAINER.md",
-            "size": 17141,
-            "sha256": "22f4617e11000ed6f9116733242dddd8b579dc6cb734c147e51fe403dfc560fc"
+            "size": 17905,
+            "sha256": "b806da93868bda97299cefc6923baf5a89a9fb39dd456e28e69025ec4aae469a"
         },
         {
             "path": "licenses/LICENSE",
@@ -33,6 +33,11 @@
             "sha256": "31324827a4a4b5d59dd84ba0ef84af67395c9722b6a7603c9b4b0031ebc0a380"
         },
         {
+            "path": "tools/install.bat",
+            "size": 53,
+            "sha256": "e83783045a6ac6a49ce89f801364b23f76db9b356b9349880fc5346ee9fc871a"
+        },
+        {
             "path": "tools/install_ru.py",
             "size": 6952,
             "sha256": "fd7d6e27e9c298489af330a7b40f8985adf18e32c1919b31a0bce88542dbaf4d"
@@ -48,19 +53,24 @@
             "sha256": "028367461192b6b646640817892932fa399a90072a556375982b4a3b8da79b61"
         },
         {
+            "path": "tools/restore.bat",
+            "size": 53,
+            "sha256": "b278de3ba2a404840d632ce9402b190cc5fbc086ee85c36836c7acf7450ec898"
+        },
+        {
             "path": "tools/translator.bat",
-            "size": 367,
-            "sha256": "7380e4188f5c9ef082996fd1c16b43c9ba3f1d546e5c222a69c0c1b8983e4201"
+            "size": 370,
+            "sha256": "9ae497dd38193e7005d9bebd031aafbb5e9cf700e2b8d8456b5d32ee4c4eace1"
         },
         {
             "path": "tools/translator_gui.ps1",
-            "size": 5609,
-            "sha256": "9b3bbb51b8bf4a1b9c057b034236717505be0e77aed315bc73bdf513302f14c8"
+            "size": 6499,
+            "sha256": "862704ef53c58d68387f5542e3526d8d0ffd7d13c3df188b47649543c3f2ee5c"
         },
         {
             "path": "tools/update_manifest.py",
-            "size": 3260,
-            "sha256": "9a036ced30a53d09b17d853394ca3611c95429bd94c3fca05bab9d675eda2d54"
+            "size": 3310,
+            "sha256": "59fbb880124404004833b5018b22059986cba8afc18786bb88e5d185a39f3c15"
         },
         {
             "path": "tools/validate_ru.py",

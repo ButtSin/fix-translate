@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet("menu", "validate", "python-help")]
+    [ValidateSet("menu", "validate", "python-help", "install", "restore")]
     [string]$Action = "menu"
 )
 
@@ -74,6 +74,33 @@ function Wait-Return {
     if ($Action -eq "menu") {
         Read-Host "Нажмите Enter, чтобы вернуться в меню" | Out-Null
     }
+}
+
+if ($Action -eq "install" -or $Action -eq "restore") {
+    $gameDir = Select-GameFolder
+    if (-not $gameDir) {
+        exit 1
+    }
+    if ($Action -eq "install") {
+        $code = Invoke-ProjectPython @("tools\install_ru.py", "apply", $gameDir)
+    }
+    else {
+        $code = Invoke-ProjectPython @("tools\install_ru.py", "restore", $gameDir)
+    }
+    Write-Host ""
+    if ($code -eq 0) {
+        if ($Action -eq "install") {
+            Write-Host "Перевод установлен." -ForegroundColor Green
+        }
+        else {
+            Write-Host "Оригинальные файлы возвращены." -ForegroundColor Green
+        }
+    }
+    else {
+        Write-Host "Операция завершилась с ошибкой." -ForegroundColor Red
+    }
+    Read-Host "Нажмите Enter для выхода" | Out-Null
+    exit $code
 }
 
 if ($Action -eq "validate") {

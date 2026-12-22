@@ -9,4 +9,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0translator_gui.ps1
 exit /b 1
 
 :run
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0translator_gui.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0translator_gui.ps1" %*
