@@ -4,8 +4,8 @@
     "files": [
         {
             "path": "README.md",
-            "size": 18838,
-            "sha256": "c81f66a20ab0950e4c17c74df8cac7a50fc9d534ed7a60b371dc6e0537f65d22"
+            "size": 21095,
+            "sha256": "e5d85cf870df3421c34609a544ba7caef4eff01d77519374f613f6516ecde697"
         },
         {
             "path": "licenses/LICENSE",
@@ -24,8 +24,8 @@
         },
         {
             "path": "tools/install_ru.py",
-            "size": 5345,
-            "sha256": "3b541246c4b2667a6ff44b230adaa30db6b2936077ecff8d66ad53e10e119991"
+            "size": 6632,
+            "sha256": "f811c6ab05d9662695c2557ed3bd9eff035df223316103c93c10e6d51cce99ea"
         },
         {
             "path": "tools/patch_exe_ru.py",

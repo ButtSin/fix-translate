@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install or restore the supported Russian Repentance+ data patch."""
+"""Install, test, or restore the supported Russian Repentance+ data patch."""
 
 from __future__ import annotations
 
@@ -51,19 +51,34 @@ def replace_file(source: Path, destination: Path) -> None:
     os.replace(temporary, destination)
 
 
-def build_outputs(archive_in: Path, temporary_dir: Path) -> tuple[Path, Path]:
+def build_outputs(
+    archive_in: Path,
+    temporary_dir: Path,
+    *,
+    dev: bool = False,
+) -> tuple[Path, Path, str, str]:
     archive_out = temporary_dir / "afterbirthp.ru.a"
     exe_out = temporary_dir / "isaac-ng.ru.exe"
     print("Repacking afterbirthp.a (two entries replaced)...")
-    repack_ru.repack(archive_in, archive_out)
+    repack_ru.repack(archive_in, archive_out, allow_unpinned=dev)
     print("Building patched isaac-ng.exe...")
     patch_exe_ru.apply_patch(archive_in.parent.parent.parent / "isaac-ng.exe", exe_out)
-    if digest(archive_out) != ARCHIVE_PATCHED or digest(exe_out) != EXE_PATCHED:
-        raise SystemExit("A built output has an unexpected SHA-256")
-    return archive_out, exe_out
+    archive_digest = digest(archive_out)
+    exe_digest = digest(exe_out)
+    if exe_digest != EXE_PATCHED:
+        raise SystemExit(
+            "The built executable has an unexpected SHA-256.\n"
+            f"Expected: {EXE_PATCHED}\nActual:   {exe_digest}"
+        )
+    if archive_digest != ARCHIVE_PATCHED and not dev:
+        raise SystemExit(
+            "The built archive has an unexpected SHA-256.\n"
+            f"Expected: {ARCHIVE_PATCHED}\nActual:   {archive_digest}"
+        )
+    return archive_out, exe_out, archive_digest, exe_digest
 
 
-def apply(game_dir: Path) -> None:
+def apply(game_dir: Path, *, dev: bool = False) -> None:
     ensure_game_closed()
     archive = game_dir / "resources" / "packed" / "afterbirthp.a"
     executable = game_dir / "isaac-ng.exe"
@@ -77,7 +92,8 @@ def apply(game_dir: Path) -> None:
     if archive_hash != ARCHIVE_ORIGINAL or exe_hash != EXE_ORIGINAL:
         raise SystemExit(
             "This game build is not supported or one file was changed independently.\n"
-            f"afterbirthp.a: {archive_hash}\nisaac-ng.exe: {exe_hash}"
+            f"afterbirthp.a: {archive_hash}\nisaac-ng.exe: {exe_hash}\n"
+            "Run restore first if a previous patch or test build is still installed."
         )
 
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
@@ -93,7 +109,11 @@ def apply(game_dir: Path) -> None:
             shutil.copy2(source, backup)
 
     with tempfile.TemporaryDirectory(prefix="isaac-ru-patch-") as td:
-        archive_out, exe_out = build_outputs(archive, Path(td))
+        archive_out, exe_out, archive_digest, exe_digest = build_outputs(
+            archive,
+            Path(td),
+            dev=dev,
+        )
         try:
             replace_file(archive_out, archive)
             replace_file(exe_out, executable)
@@ -104,12 +124,17 @@ def apply(game_dir: Path) -> None:
 
     state = {
         "archiveOriginalSha256": ARCHIVE_ORIGINAL,
-        "archivePatchedSha256": ARCHIVE_PATCHED,
+        "archivePatchedSha256": archive_digest,
         "exeOriginalSha256": EXE_ORIGINAL,
-        "exePatchedSha256": EXE_PATCHED,
+        "exePatchedSha256": exe_digest,
+        "dev": dev,
     }
     STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    print("Russian patch installed and verified.")
+    if dev:
+        print("DEV build installed. The final archive SHA-256 is not pinned.")
+        print("Test in game, then run restore before applying another test build.")
+    else:
+        print("Russian patch installed and verified.")
     print(f"Backups: {BACKUP_DIR}")
 
 
@@ -130,13 +155,22 @@ def restore(game_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("apply", "restore"):
-        command = sub.add_parser(name)
-        command.add_argument("game_dir", type=Path)
+    apply_parser = sub.add_parser("apply", help="install the Russian data patch")
+    apply_parser.add_argument("game_dir", type=Path)
+    apply_parser.add_argument(
+        "--dev",
+        action="store_true",
+        help=(
+            "skip only the final archive SHA pin for local translation testing; "
+            "keep source checks, archive checks, exe validation, backups, and rollback"
+        ),
+    )
+    restore_parser = sub.add_parser("restore", help="restore original game files")
+    restore_parser.add_argument("game_dir", type=Path)
     args = parser.parse_args()
     game_dir = args.game_dir.resolve()
     if args.action == "apply":
-        apply(game_dir)
+        apply(game_dir, dev=args.dev)
     else:
         restore(game_dir)
 
