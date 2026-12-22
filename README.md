@@ -32,8 +32,12 @@
 Закройте игру полностью. Из корня этого пакета выполните:
 
 ```bat
-py tools\install_ru.py apply "C:\Program Files (x86)\Steam\steamapps\common\The Binding of Isaac Rebirth"
+py tools\install_ru.py apply "<путь-к-игре>"
 ```
+
+Вместо `<путь-к-игре>` укажите папку установки игры, в которой лежат
+`isaac-ng.exe` и `resources\packed\afterbirthp.a`. В Steam её можно открыть
+через «Управление» → «Просмотреть локальные файлы».
 
 Установщик:
 
@@ -47,7 +51,7 @@ py tools\install_ru.py apply "C:\Program Files (x86)\Steam\steamapps\common\The 
 Для отката:
 
 ```bat
-py tools\install_ru.py restore "C:\Program Files (x86)\Steam\steamapps\common\The Binding of Isaac Rebirth"
+py tools\install_ru.py restore "<путь-к-игре>"
 ```
 
 Нужен Python 3.10 или новее. Внешние Python-пакеты не требуются.

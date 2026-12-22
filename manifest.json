@@ -4,13 +4,13 @@
     "files": [
         {
             "path": "README.md",
-            "size": 17691,
-            "sha256": "53d46b70fe255a8b8925897c6ea65f74fd258b2621b31473b8560ee71b7ba118"
+            "size": 17900,
+            "sha256": "cb9afe60eee76717b3fc523089601d7ae73488996731568efa7c1f8f4ffd7a6f"
         },
         {
             "path": "docs/MAINTAINER.md",
-            "size": 16943,
-            "sha256": "6a2ce987b411e563654150b4f262904262790fc21f6076d431c0362b5a422a1c"
+            "size": 17141,
+            "sha256": "22f4617e11000ed6f9116733242dddd8b579dc6cb734c147e51fe403dfc560fc"
         },
         {
             "path": "licenses/LICENSE",
