@@ -66,7 +66,7 @@ if (-not $python) {
 
 function Invoke-ProjectPython {
     param([string[]]$PythonArguments)
-    & $python -B @PythonArguments | Out-Host
+    & $python -B -X utf8 @PythonArguments | Out-Host
     return $LASTEXITCODE
 }
 
@@ -86,6 +86,7 @@ while ($true) {
     Write-Host "1 - Проверить файлы перевода"
     Write-Host "2 - Проверить перевод в игре (тестовая сборка --dev)"
     Write-Host "3 - Вернуть оригинальные файлы игры"
+    Write-Host "4 - Извлечь английский оригинал для сверки"
     Write-Host "0 - Выход"
     $choice = (Read-Host "Выберите действие").Trim()
 
@@ -115,6 +116,36 @@ while ($true) {
             continue
         }
         $code = Invoke-ProjectPython @("tools\install_ru.py", "restore", $gameDir)
+        Wait-Return
+        continue
+    }
+    if ($choice -eq "4") {
+        $backupArchive = Join-Path $root "backups\afterbirthp.a.original"
+        if (Test-Path -LiteralPath $backupArchive -PathType Leaf) {
+            $archivePath = $backupArchive
+            Write-Host "Использую резервную копию оригинала: backups\afterbirthp.a.original" -ForegroundColor Cyan
+        }
+        else {
+            $gameDir = Select-GameFolder
+            if (-not $gameDir) {
+                continue
+            }
+            $archivePath = Join-Path $gameDir "resources\packed\afterbirthp.a"
+            if (-not (Test-Path -LiteralPath $archivePath -PathType Leaf)) {
+                Write-Host "В выбранной папке не найден resources\packed\afterbirthp.a." -ForegroundColor Red
+                Wait-Return
+                continue
+            }
+        }
+        $outDir = Join-Path $root "original-sources"
+        $code = Invoke-ProjectPython @("tools\extract_source.py", $archivePath, $outDir)
+        if ($code -eq 0) {
+            Write-Host "Готово: original-sources\info_display.original.xml" -ForegroundColor Green
+            Write-Host "Откройте его рядом с translation\info_display.ru.xml." -ForegroundColor Green
+        }
+        else {
+            Write-Host "Не удалось извлечь оригинал. Если игра уже пропатчена, сначала верните оригиналы пунктом 3." -ForegroundColor Yellow
+        }
         Wait-Return
         continue
     }

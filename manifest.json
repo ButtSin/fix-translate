@@ -4,13 +4,13 @@
     "files": [
         {
             "path": "README.md",
-            "size": 19031,
-            "sha256": "92e571ff0a420ad1fc499537022fa7fcbe5cbf172f61de91e3ba1edc7c5642f7"
+            "size": 17736,
+            "sha256": "5e475a78f33b98d10db6162670216fb5888cf8993c3f1a201533232e45386ecf"
         },
         {
             "path": "docs/MAINTAINER.md",
-            "size": 12214,
-            "sha256": "94962300df11373c38779476a2d65184a46ad785b23421a2410a38db20b55149"
+            "size": 14363,
+            "sha256": "abcd347075e4b29188fb77c32d53a92df14fbd0108bf46d216ab325f4d266fa0"
         },
         {
             "path": "licenses/LICENSE",
@@ -29,8 +29,8 @@
         },
         {
             "path": "tools/extract_source.py",
-            "size": 2653,
-            "sha256": "627346058ae6917526c7fdc706223657426521398d4022d6caeaff2a71dfb60f"
+            "size": 3026,
+            "sha256": "31324827a4a4b5d59dd84ba0ef84af67395c9722b6a7603c9b4b0031ebc0a380"
         },
         {
             "path": "tools/install_ru.py",
@@ -54,8 +54,8 @@
         },
         {
             "path": "tools/translator_gui.ps1",
-            "size": 3958,
-            "sha256": "e4d435ae41584c520bab18cbb56c4d01a66a494d27877d5770b5b3c29a3382f0"
+            "size": 5609,
+            "sha256": "9b3bbb51b8bf4a1b9c057b034236717505be0e77aed315bc73bdf513302f14c8"
         },
         {
             "path": "tools/update_manifest.py",

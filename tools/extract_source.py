@@ -28,18 +28,19 @@ def sha256(path: Path) -> str:
 
 
 def extract(source: Path, outdir: Path) -> None:
-    print("Checking original afterbirthp.a SHA-256...", flush=True)
+    print("Проверка SHA-256 оригинального afterbirthp.a...", flush=True)
     digest = sha256(source)
     if digest != EXPECTED_SOURCE:
         if digest == EXPECTED_OUTPUT:
             raise SystemExit(
-                "This afterbirthp.a is already patched with the Russian translation.\n"
-                "Use backups\\afterbirthp.a.original or run install_ru.py restore first."
+                "Этот afterbirthp.a уже пропатчен русским переводом.\n"
+                "Сначала верните оригинальные файлы пунктом 3 меню translator.bat\n"
+                "или используйте backups\\afterbirthp.a.original."
             )
         raise SystemExit(
-            "Unsupported afterbirthp.a.\n"
-            f"Expected original SHA-256: {EXPECTED_SOURCE}\n"
-            f"Actual SHA-256:            {digest}"
+            "Неподдерживаемый afterbirthp.a.\n"
+            f"Ожидаемый SHA-256 оригинала: {EXPECTED_SOURCE}\n"
+            f"Фактический SHA-256:         {digest}"
         )
 
     outdir.mkdir(parents=True, exist_ok=True)
@@ -47,13 +48,16 @@ def extract(source: Path, outdir: Path) -> None:
         for relative, key in OUTPUTS:
             entry = archive.by_key.get(key)
             if entry is None:
-                raise SystemExit(f"Required archive entry is missing: {key}")
+                raise SystemExit(f"В архиве отсутствует нужная запись: {key}")
             ok, computed = archive.verify(entry)
             if not ok:
-                raise SystemExit(f"Checksum mismatch for {relative}: 0x{computed:08x} != 0x{entry.x:08x}")
+                raise SystemExit(
+                    f"Не совпала контрольная сумма {relative}: "
+                    f"0x{computed:08x} != 0x{entry.x:08x}"
+                )
             data = archive.decode(entry)
             if len(data) != entry.size:
-                raise SystemExit(f"Decoded-size mismatch for {relative}")
+                raise SystemExit(f"Не совпал декодированный размер {relative}")
             destination = outdir / relative
             destination.write_bytes(data)
             print(f"{relative}: {len(data)} bytes, mount_checksum=0x{computed:08x}")
