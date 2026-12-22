@@ -1,0 +1,14 @@
+# Local game backups and extracted game resources
+backups/
+original-sources/
+out/
+
+# Local archives, executables and private ready-files bundles
+*.a
+*.exe
+*-ready-files.zip
+author-package-ru-ready-files.zip
+
+# Python cache
+__pycache__/
+*.pyc
