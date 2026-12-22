@@ -17,6 +17,7 @@ DEFAULT_TARGET = "Repentance+ 1.9.7.20.J514 / Steam 26934614"
 
 PACKAGE_FILES = (
     "README.md",
+    "docs/MAINTAINER.md",
     "licenses/LICENSE",
     "patches/isaac-ng.ru.patch.json",
     "tools/archive.py",

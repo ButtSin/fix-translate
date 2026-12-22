@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet("menu", "validate")]
+    [ValidateSet("menu", "validate", "python-help")]
     [string]$Action = "menu"
 )
 
@@ -39,9 +39,22 @@ function Select-GameFolder {
     return $dialog.SelectedPath
 }
 
+function Show-PythonHelp {
+    Write-Host "Python 3.10+ не найден." -ForegroundColor Red
+    Write-Host "Установите Python: https://www.python.org/downloads/windows/"
+    Write-Host 'При установке включите галочку "Add python.exe to PATH".'
+    Write-Host "После установки запустите tools\translator.bat снова."
+}
+
+if ($Action -eq "python-help") {
+    Show-PythonHelp
+    Read-Host "Нажмите Enter для выхода" | Out-Null
+    exit 1
+}
+
 $python = Find-Python
 if (-not $python) {
-    Write-Host "Python 3.10+ не найден. Установите Python и повторите." -ForegroundColor Red
+    Show-PythonHelp
     if ($Action -eq "menu") {
         Read-Host "Нажмите Enter для выхода" | Out-Null
     }

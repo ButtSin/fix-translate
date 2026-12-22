@@ -4,8 +4,13 @@
     "files": [
         {
             "path": "README.md",
-            "size": 26580,
-            "sha256": "cf22f6c792a35c69c76a13b6d305f4b05793a6411b5a79c0d7ec98e7008ebad3"
+            "size": 18123,
+            "sha256": "b39091d0e724c5460fc8263862afe97e653eac8af350e110e002d72d49d0c5c1"
+        },
+        {
+            "path": "docs/MAINTAINER.md",
+            "size": 12102,
+            "sha256": "25eabccff97942a4ccde616e5d4b9ef52224c058bc9e2e39cc2378156637fe8b"
         },
         {
             "path": "licenses/LICENSE",
@@ -14,8 +19,8 @@
         },
         {
             "path": "patches/isaac-ng.ru.patch.json",
-            "size": 1752,
-            "sha256": "99c0b5ccfae0dafd27649150e13bcb2010675b438dd919c91f6c71b62c7211d2"
+            "size": 1835,
+            "sha256": "d61be32ef0cbfb85d519e859ef7b509c4c7080e3c2dab046b090d2888ad95d34"
         },
         {
             "path": "tools/archive.py",
@@ -30,7 +35,7 @@
         {
             "path": "tools/install_ru.py",
             "size": 6632,
-            "sha256": "f811c6ab05d9662695c2557ed3bd9eff035df223316103c93c10e6d51cce99ea"
+            "sha256": "0b92444118c211e1d04d8a9a0b17a9386b3f9458714f20c0acd91d73ea32bf0c"
         },
         {
             "path": "tools/patch_exe_ru.py",
@@ -44,23 +49,23 @@
         },
         {
             "path": "tools/translator.bat",
-            "size": 108,
-            "sha256": "7e53c1b0b8a57d09888452999f4e26e38309dda0967bc6485692f6f549bacf43"
+            "size": 367,
+            "sha256": "7380e4188f5c9ef082996fd1c16b43c9ba3f1d546e5c222a69c0c1b8983e4201"
         },
         {
             "path": "tools/translator_gui.ps1",
-            "size": 3299,
-            "sha256": "14f56d5864c6cc05dbeeaa23f359331441c5b4238fd7997f49f23a0a88a98856"
+            "size": 3736,
+            "sha256": "0f4da80e34b442e98cc7361ea6bae35a8643b253def7074dc86083317e1b48fa"
         },
         {
             "path": "tools/update_manifest.py",
-            "size": 3234,
-            "sha256": "5f036433baf8088966706c2837fa62f05ec1afe675e99d41b27c8a1d4c4659e9"
+            "size": 3260,
+            "sha256": "9a036ced30a53d09b17d853394ca3611c95429bd94c3fca05bab9d675eda2d54"
         },
         {
             "path": "tools/validate_ru.py",
-            "size": 10516,
-            "sha256": "a71c41f8a0f1a565cb5d4906df24496509190c5494e4c9ae73ef95927a57fdd8"
+            "size": 12053,
+            "sha256": "492dd3d1c301ba6c11aba5b12e3f6695037f313520bcca105cdb7a32ff2d9c0e"
         },
         {
             "path": "translation/info_display.ru.xml",
@@ -69,8 +74,8 @@
         },
         {
             "path": "translation/items-id-name.md",
-            "size": 51516,
-            "sha256": "adc4e0f8fe30434579334f058855fe663bcc636669527fe35117a4562db72b6d"
+            "size": 64689,
+            "sha256": "be68a6ea1ea131e9e3ea1fe682b024628076c44660cb55b576ca7805bb72cb09"
         },
         {
             "path": "translation/stringtable_pc.ru.sta",

@@ -251,6 +251,46 @@ def validate_exe_patch() -> int:
             f"{PATCH_PATH.relative_to(ROOT)}: edits {previous[2]} and {current[2]} overlap",
         )
 
+    block = bytes.fromhex(edits[-1][1])
+    base_address = 0x00C1FB20
+    expected_labels = [
+        (0x00C1FB20, " Скорость"),
+        (0x00C1FB90, " Скорострельность"),
+        (0x00C1FB3E, " Урон"),
+        (0x00C1FB48, " Дальность"),
+        (0x00C1FB5C, " Скорость снаряда"),
+        (0x00C1FB7E, " Удача"),
+    ]
+    expected_refs = []
+    for address, label in expected_labels:
+        encoded = label.encode("utf-8")
+        position = address - base_address
+        require(
+            position >= 0 and block[position : position + len(encoded)] == encoded,
+            f"{PATCH_PATH.relative_to(ROOT)}: label block mismatch for {label!r} at {address:#x}",
+        )
+        require(
+            block[position + len(encoded) : position + len(encoded) + 1] == b"\0",
+            f"{PATCH_PATH.relative_to(ROOT)}: label {label!r} is not NUL-terminated",
+        )
+        expected_refs.append((len(encoded), address))
+
+    found_refs = []
+    push_pattern = re.compile(rb"\x6a(.)\x68(....)", re.DOTALL)
+    for edit in edits[:-1]:
+        replacement = bytes.fromhex(edit[1])
+        match = push_pattern.search(replacement)
+        if match:
+            found_refs.append(
+                (match.group(1)[0], int.from_bytes(match.group(2), "little"))
+            )
+
+    require(
+        found_refs == expected_refs * 2,
+        f"{PATCH_PATH.relative_to(ROOT)}: executable label references do not match "
+        "Speed, Tears, Damage, Range, Shot speed, Luck",
+    )
+
     return len(edits)
 
 
