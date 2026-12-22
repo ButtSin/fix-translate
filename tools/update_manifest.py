@@ -20,12 +20,16 @@ PACKAGE_FILES = (
     "licenses/LICENSE",
     "patches/isaac-ng.ru.patch.json",
     "tools/archive.py",
+    "tools/extract_source.py",
     "tools/install_ru.py",
     "tools/patch_exe_ru.py",
     "tools/repack_ru.py",
+    "tools/translator.bat",
+    "tools/translator_gui.ps1",
     "tools/update_manifest.py",
     "tools/validate_ru.py",
     "translation/info_display.ru.xml",
+    "translation/items-id-name.md",
     "translation/stringtable_pc.ru.sta",
 )
 

@@ -4,8 +4,8 @@
     "files": [
         {
             "path": "README.md",
-            "size": 21095,
-            "sha256": "e5d85cf870df3421c34609a544ba7caef4eff01d77519374f613f6516ecde697"
+            "size": 26580,
+            "sha256": "cf22f6c792a35c69c76a13b6d305f4b05793a6411b5a79c0d7ec98e7008ebad3"
         },
         {
             "path": "licenses/LICENSE",
@@ -23,6 +23,11 @@
             "sha256": "a1e8f7a3ba9464455ebf6ce4a30653b4c7275e2b47c66cba5b944308e91cbe00"
         },
         {
+            "path": "tools/extract_source.py",
+            "size": 2653,
+            "sha256": "627346058ae6917526c7fdc706223657426521398d4022d6caeaff2a71dfb60f"
+        },
+        {
             "path": "tools/install_ru.py",
             "size": 6632,
             "sha256": "f811c6ab05d9662695c2557ed3bd9eff035df223316103c93c10e6d51cce99ea"
@@ -38,19 +43,34 @@
             "sha256": "028367461192b6b646640817892932fa399a90072a556375982b4a3b8da79b61"
         },
         {
+            "path": "tools/translator.bat",
+            "size": 108,
+            "sha256": "7e53c1b0b8a57d09888452999f4e26e38309dda0967bc6485692f6f549bacf43"
+        },
+        {
+            "path": "tools/translator_gui.ps1",
+            "size": 3299,
+            "sha256": "14f56d5864c6cc05dbeeaa23f359331441c5b4238fd7997f49f23a0a88a98856"
+        },
+        {
             "path": "tools/update_manifest.py",
-            "size": 3107,
-            "sha256": "67bfa1156e606ef9fd30753446714519902fa5581ba4db26293da86d93ae24bc"
+            "size": 3234,
+            "sha256": "5f036433baf8088966706c2837fa62f05ec1afe675e99d41b27c8a1d4c4659e9"
         },
         {
             "path": "tools/validate_ru.py",
-            "size": 8765,
-            "sha256": "befe556f6c1caa2a88329f6d45376ce1ef18623d814fc7ea6442ca0612e56b43"
+            "size": 10516,
+            "sha256": "a71c41f8a0f1a565cb5d4906df24496509190c5494e4c9ae73ef95927a57fdd8"
         },
         {
             "path": "translation/info_display.ru.xml",
             "size": 531286,
             "sha256": "e53c8f123a0898729721b15520eb7c4d5727bcd1285527671d696dd82841486d"
+        },
+        {
+            "path": "translation/items-id-name.md",
+            "size": 51516,
+            "sha256": "adc4e0f8fe30434579334f058855fe663bcc636669527fe35117a4562db72b6d"
         },
         {
             "path": "translation/stringtable_pc.ru.sta",

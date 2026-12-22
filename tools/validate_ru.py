@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INFO_PATH = ROOT / "translation" / "info_display.ru.xml"
 STA_PATH = ROOT / "translation" / "stringtable_pc.ru.sta"
 PATCH_PATH = ROOT / "patches" / "isaac-ng.ru.patch.json"
+NAME_INDEX_PATH = ROOT / "translation" / "items-id-name.md"
 
 EXPECTED_SECTIONS = {
     "collectibles": "collectible",
@@ -46,7 +47,7 @@ def require(condition: bool, message: str) -> None:
         raise ValidationError(message)
 
 
-def validate_info_display() -> dict[str, tuple[int, int]]:
+def validate_info_display() -> tuple[dict[str, tuple[int, int]], dict[str, list[int]]]:
     """Validate info_display.ru.xml as a multi-section XML fragment."""
 
     raw = INFO_PATH.read_text(encoding="utf-8-sig")
@@ -63,9 +64,11 @@ def validate_info_display() -> dict[str, tuple[int, int]]:
     )
 
     counts: dict[str, tuple[int, int]] = {}
+    ids_by_section: dict[str, list[int]] = {}
     for section in document:
         item_tag = EXPECTED_SECTIONS[section.tag]
         seen_ids: set[str] = set()
+        ids: list[int] = []
         object_count = 0
         info_count = 0
 
@@ -84,6 +87,7 @@ def validate_info_display() -> dict[str, tuple[int, int]]:
                 f"{INFO_PATH.relative_to(ROOT)}: duplicate id {object_id} in <{section.tag}>",
             )
             seen_ids.add(object_id)
+            ids.append(int(object_id))
             object_count += 1
 
             infos = list(item)
@@ -113,8 +117,46 @@ def validate_info_display() -> dict[str, tuple[int, int]]:
                 info_count += 1
 
         counts[section.tag] = (object_count, info_count)
+        ids_by_section[section.tag] = sorted(ids)
 
-    return counts
+    return counts, ids_by_section
+
+
+def validate_name_index(expected_ids: dict[str, list[int]]) -> int:
+    """Validate that items-id-name.md lists the exact IDs from info_display."""
+
+    if not NAME_INDEX_PATH.is_file():
+        raise ValidationError(f"{NAME_INDEX_PATH.relative_to(ROOT)}: file is missing")
+
+    markers = {
+        "collectibles": "## Предметы (",
+        "trinkets": "## Брелоки (",
+        "pills": "## Пилюли (",
+        "cards": "## Карты (",
+    }
+    found: dict[str, list[int]] = {section: [] for section in markers}
+    current: str | None = None
+
+    for line in NAME_INDEX_PATH.read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("## "):
+            current = None
+            for section, marker in markers.items():
+                if line.startswith(marker):
+                    current = section
+                    break
+            continue
+        if current is None:
+            continue
+        match = re.match(r"^\|\s*(\d+)\s*\|", line)
+        if match:
+            found[current].append(int(match.group(1)))
+
+    for section, expected in expected_ids.items():
+        require(
+            sorted(found[section]) == sorted(expected),
+            f"{NAME_INDEX_PATH.relative_to(ROOT)}: IDs for {section} do not match info_display",
+        )
+    return sum(len(ids) for ids in found.values())
 
 
 def validate_stringtable() -> tuple[int, int, int]:
@@ -214,7 +256,8 @@ def validate_exe_patch() -> int:
 
 def main() -> int:
     try:
-        info_counts = validate_info_display()
+        info_counts, info_ids = validate_info_display()
+        name_index_count = validate_name_index(info_ids)
         key_count, slot_count, russian_index = validate_stringtable()
         edit_count = validate_exe_patch()
     except ValidationError as exc:
@@ -224,6 +267,7 @@ def main() -> int:
     print("Validation OK")
     for section, (objects, infos) in info_counts.items():
         print(f"  {section}: {objects} objects, {infos} <info> lines")
+    print(f"  name index: {name_index_count} IDs match info_display")
     print(
         f"  stringtable: {key_count} keys, {slot_count} strings per key, "
         f"Russian language index {russian_index} (5th <string>)"
