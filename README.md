@@ -320,6 +320,26 @@ French           -> 8-й <string>
   желательна литературная вычитка.
 - Изменённый `isaac-ng.exe` желательно проверить в игре на резервной копии.
 
+## Что использовалось при создании
+
+- [ES+ | Repentance+ online en español](https://steamcommunity.com/sharedfiles/filedetails/?id=3851126688)
+  — испанский перевод для Repentance+, использованный как ориентир по формату
+  и подходу к динамическим подписям характеристик. Его файлы в репозиторий не
+  копировались.
+- `tools/archive.py` — код из открытого проекта
+  [the-browsing-of-isaac](https://github.com/chiikabu/the-browsing-of-isaac),
+  файл `scripts/recomp/assets/archive.py`. Он отвечает за чтение и перепаковку
+  `ARCH000`, raw-Deflate и `mount_checksum`; распространяется под GPL-3.0.
+- Базовая русская таблица из исходного русификатора — основа
+  `translation/info_display.ru.xml`.
+- Оригинальные `afterbirthp.a` и `isaac-ng.exe` из лицензионной копии игры —
+  использовались для сверки структуры, поиска точных смещений и проверки
+  SHA-256.
+- Остальные скрипты и меню (`repack_ru.py`, `patch_exe_ru.py`,
+  `install_ru.py`, `validate_ru.py`, `update_manifest.py`,
+  `extract_source.py`, `translator.bat`) написаны для этого пакета с помощью
+  ИИ и используют только стандартную библиотеку Python 3.10+.
+
 ## Права и авторство
 
 - Это неофициальный фанатский патч, не связанный с Nicalis, Inc. Права на
